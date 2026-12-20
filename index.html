@@ -36,6 +36,10 @@
         <p>Layout:</p>
         <div id="layouts" class="opts"></div>
         <p class="opts"><label><input type="checkbox" id="rear" /> Rear cue: muffle whatever is behind your head</label></p>
+        <p class="opts"><label><input type="checkbox" id="far" /> Far districts: 2.5× further away, with air absorption and more reverb</label></p>
+        <p class="opts"><label><input type="checkbox" id="shoulder" /> Steward close by, to your south-west (Piper or espeak through the dev server, positioned in 3D). Untick for the browser voice from everywhere.</label></p>
+        <p class="opts" id="steward-voice">Steward voice: <select id="accent"></select> Character: <select id="variant"></select> <button id="preview" type="button">▶ Hear it</button></p>
+        <p class="opts" id="browser-voice" hidden>Browser voice (comes from everywhere, can't be positioned): <select id="bvoice"></select> <button id="bpreview" type="button">▶ Hear it</button></p>
         <p class="opts"><label><input type="checkbox" id="synth" /> Synth sounds (the old placeholders instead of recordings)</label></p>
         <p id="resume"></p>
         <button id="go">Start (Enter, or any controller button)</button>

@@ -5,14 +5,14 @@ import { angleDiff, bearingToVec, type AudioEngine } from '../engine/audio';
 import { DebugView } from '../engine/debug';
 import { Input, type InputFrame } from '../engine/input';
 import { Playtest } from '../engine/playtest';
-import { BrowserVoice, type Voice } from '../engine/voice';
+import { BrowserVoice, PositionalVoice, type StewardVoice, type Voice } from '../engine/voice';
 import type { Experiment } from '../experiments/types';
 import { DEFAULT_CONFIG, DISTRICT_IDS, type DistrictId, type SimConfig } from '../sim/config';
 import { applyAction, createVillage, step, type Action, type VillageState } from '../sim/village';
 import { DEFAULT_DESIGN } from '../sound/design';
 import type { StickScheme } from '../experiments/workers';
 import { applyLayout, type Layout } from '../sound/layouts';
-import { DEFAULT_FOCUS, DEFAULT_REAR_CUE, Soundscape, type FocusOptions } from '../sound/soundscape';
+import { DEFAULT_FOCUS, DEFAULT_REAR_CUE, FAR, NEAR, Soundscape, type FocusOptions } from '../sound/soundscape';
 import { DISTRICT_NAMES } from './reports';
 
 const SIM_STEP = 0.1; // game seconds per fixed sim step
@@ -61,13 +61,13 @@ export class Game {
     readonly exp: Experiment,
     readonly audio: AudioEngine,
     canvas: HTMLCanvasElement,
-    readonly opts: { state?: VillageState; seed?: number; layout: Layout; sticks: StickScheme; rearCue: boolean; smoke?: boolean },
+    readonly opts: { state?: VillageState; seed?: number; layout: Layout; sticks: StickScheme; rearCue: boolean; far: boolean; shoulderSteward: boolean; stewardVoice: StewardVoice; browserVoice: string; smoke?: boolean },
   ) {
     this.cfg = { ...DEFAULT_CONFIG, ...exp.sim, ...(opts.seed !== undefined ? { seed: opts.seed } : {}) };
     this.state = opts.state ?? createVillage(this.cfg);
-    this.soundscape = new Soundscape(audio, applyLayout(exp.design ?? DEFAULT_DESIGN, opts.layout));
+    this.soundscape = new Soundscape(audio, applyLayout(exp.design ?? DEFAULT_DESIGN, opts.layout), opts.far ? FAR : NEAR);
     if (opts.rearCue) this.soundscape.rearCue = { ...DEFAULT_REAR_CUE };
-    this.voice = new BrowserVoice(audio);
+    this.voice = opts.shoulderSteward ? new PositionalVoice(audio, opts.stewardVoice) : new BrowserVoice(audio, opts.browserVoice);
     this.log = new Playtest(exp.id, opts.smoke ? 'smoke-' : '');
     this.debug = new DebugView(canvas);
   }
@@ -81,6 +81,8 @@ export class Game {
       layout: this.opts.layout.id,
       sticks: this.opts.sticks.id,
       rearCue: this.soundscape.rearCue,
+      distance: this.soundscape.distance,
+      steward: this.opts.shoulderSteward ? { at: 'south-west', ...this.opts.stewardVoice } : { browser: this.opts.browserVoice },
       cfg: this.cfg,
       state: this.state,
     });
@@ -223,7 +225,7 @@ export class Game {
 
   /**
    * The steward speaks. After a silence, the steward first walks up behind
-   * you and clears their throat, so the voice has a place in the world.
+   * you (to the left shoulder with the positional voice) and clears their throat, so the voice has a place in the world.
    */
   speak(text: string, { interrupt = false, approach = true } = {}) {
     const idle = this.audio.now - this.lastSpokeAt > 30;
@@ -233,8 +235,13 @@ export class Game {
       this.voice.say(text, { interrupt });
       return;
     }
-    for (let i = 0; i < 4; i++) this.soundscape.playRelative('footstep', 180 + (i % 2 ? 8 : -8), 7 - i * 1.5, { gain: 0.9 }, i * 0.4);
-    this.soundscape.playRelative('cough', 165, 1.5, {}, 1.7);
+    // Footsteps come up from behind; with the shoulder voice they end behind-left, where the voice will be.
+    const at = this.voice instanceof PositionalVoice ? this.voice.headBearing : 180;
+    for (let i = 0; i < 4; i++) {
+      const b = 180 + (at - 180) * (i / 3) + (i % 2 ? 8 : -8);
+      this.soundscape.playRelative('footstep', b, 7 - i * 1.6, { gain: 0.9 }, i * 0.4);
+    }
+    this.soundscape.playRelative('cough', at === 180 ? 165 : at, at === 180 ? 1.5 : 1, {}, 1.7);
     setTimeout(() => this.voice.say(text, { interrupt }), 2300);
   }
 

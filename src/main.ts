@@ -1,7 +1,8 @@
 // Entry: start screen → pick experiment + options → (user gesture unlocks audio) → Game.
-// URL params: ?exp=<id>  &sticks=one|two  &layout=diagonal|arc  &rear=1  &synth=1  &seed=<n>  &fresh  &autostart
+// URL params: ?exp=<id>  &sticks=one|two  &layout=diagonal|arc  &rear=1  &far=1  &shoulder=0  &voice=piper:<model>|<espeak file>  &variant=<speaker|espeak variant>  &bvoice=<name>  &synth=1  &seed=<n>  &fresh  &autostart
 
 import { AudioEngine } from './engine/audio';
+import { ttsUrl, type StewardVoice } from './engine/voice';
 import { loadSamples } from './engine/samples';
 import { EXPERIMENTS, findExperiment } from './experiments';
 import { findStickScheme, STICK_SCHEMES } from './experiments/workers';
@@ -16,6 +17,10 @@ let layout = findLayout(params.get('layout'));
 let sticks = findStickScheme(params.get('sticks'));
 let rearCue = params.get('rear') === '1';
 let synthOnly = params.get('synth') === '1';
+let far = params.get('far') === '1';
+let shoulder = params.get('shoulder') !== '0';
+let browserVoice = params.get('bvoice') ?? '';
+const stewardVoice: StewardVoice = { voice: params.get('voice') ?? '', variant: params.get('variant') ?? '' };
 
 if (params.has('fresh')) {
   sessionStorage.removeItem(saveKey(exp.id));
@@ -29,6 +34,11 @@ function urlFor(expId: string, extra = ''): string {
   const p = new URLSearchParams({ exp: expId, sticks: sticks.id, layout: layout.id });
   if (rearCue) p.set('rear', '1');
   if (synthOnly) p.set('synth', '1');
+  if (far) p.set('far', '1');
+  if (!shoulder) p.set('shoulder', '0');
+  if (stewardVoice.voice) p.set('voice', stewardVoice.voice);
+  if (browserVoice) p.set('bvoice', browserVoice);
+  if (stewardVoice.variant) p.set('variant', stewardVoice.variant);
   return `?${p}${extra}`;
 }
 
@@ -87,7 +97,101 @@ synthEl.addEventListener('change', () => {
   synthOnly = synthEl.checked;
   renderStart();
 });
+const farEl = document.getElementById('far') as HTMLInputElement;
+farEl.checked = far;
+farEl.addEventListener('change', () => {
+  far = farEl.checked;
+  renderStart();
+});
+const shoulderEl = document.getElementById('shoulder') as HTMLInputElement;
+shoulderEl.checked = shoulder;
+const voiceRow = document.getElementById('steward-voice')!;
+shoulderEl.addEventListener('change', () => {
+  shoulder = shoulderEl.checked;
+  voiceRow.hidden = !shoulder;
+  browserRow.hidden = shoulder;
+  renderStart();
+});
+const browserRow = document.getElementById('browser-voice')!;
+voiceRow.hidden = !shoulder;
+browserRow.hidden = shoulder;
+const bvoiceEl = document.getElementById('bvoice') as HTMLSelectElement;
+const fillBrowserVoices = () => {
+  const voices = speechSynthesis.getVoices();
+  bvoiceEl.replaceChildren(new Option('(default: first en-GB voice)', ''));
+  for (const v of voices) {
+    const sel = v.name === browserVoice;
+    bvoiceEl.add(new Option(`${v.name} — ${v.lang}${v.localService ? '' : ' (online)'}`, v.name, sel, sel));
+  }
+};
+if ('speechSynthesis' in globalThis) {
+  fillBrowserVoices();
+  speechSynthesis.addEventListener('voiceschanged', fillBrowserVoices);
+}
+bvoiceEl.addEventListener('change', () => {
+  browserVoice = bvoiceEl.value;
+  renderStart();
+});
+document.getElementById('bpreview')!.addEventListener('click', () => {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance('My lord, the farm is thriving. Four hands of four needed.');
+  const v = speechSynthesis.getVoices().find((x) => x.name === browserVoice);
+  if (v) u.voice = v;
+  u.lang = v?.lang ?? 'en-GB';
+  u.pitch = 0.9;
+  speechSynthesis.speak(u);
+});
+const accentEl = document.getElementById('accent') as HTMLSelectElement;
+const variantEl = document.getElementById('variant') as HTMLSelectElement;
+let ttsVoices: TtsVoice[] = [];
+let espeakVariants: TtsCharacter[] = [];
+/** Character list for the chosen voice: Piper speakers, or espeak variants. */
+function fillCharacters() {
+  const v = ttsVoices.find((x) => x.id === stewardVoice.voice);
+  const chars = v?.engine === 'piper' ? (v.characters ?? []) : espeakVariants;
+  variantEl.replaceChildren(new Option(chars.length ? '(default character)' : '(only one character)', ''));
+  for (const c of chars) variantEl.add(new Option(c.name, c.id, c.id === stewardVoice.variant, c.id === stewardVoice.variant));
+  variantEl.disabled = !chars.length;
+  if (!chars.some((c) => c.id === stewardVoice.variant)) stewardVoice.variant = '';
+}
+void fetch('/__tts/voices')
+  .then((r) => r.json() as Promise<{ voices: TtsVoice[]; espeakVariants: TtsCharacter[] }>)
+  .then((list) => {
+    ttsVoices = list.voices;
+    espeakVariants = list.espeakVariants;
+    // No choice yet: the first voice (Piper, if installed: scripts/piper-setup.sh).
+    if (!ttsVoices.some((v) => v.id === stewardVoice.voice)) stewardVoice.voice = ttsVoices[0]?.id ?? '';
+    for (const v of ttsVoices) accentEl.add(new Option(v.name, v.id, v.id === stewardVoice.voice, v.id === stewardVoice.voice));
+    fillCharacters();
+    renderStart();
+  })
+  .catch(() => (voiceRow.textContent = 'Steward voices unavailable (dev server not running?)'));
+accentEl.addEventListener('change', () => {
+  stewardVoice.voice = accentEl.value;
+  stewardVoice.variant = '';
+  fillCharacters();
+  renderStart();
+});
+variantEl.addEventListener('change', () => {
+  stewardVoice.variant = variantEl.value;
+  renderStart();
+});
+document.getElementById('preview')!.addEventListener('click', () => {
+  void new Audio(ttsUrl('My lord, the farm is thriving. Four hands of four needed.', stewardVoice)).play();
+});
 renderStart();
+
+/** As served by /__tts/voices (vite.config.ts). */
+interface TtsCharacter {
+  id: string;
+  name: string;
+}
+interface TtsVoice {
+  id: string;
+  name: string;
+  engine: 'piper' | 'espeak';
+  characters?: TtsCharacter[];
+}
 
 let started = false;
 async function start() {
@@ -104,6 +208,10 @@ async function start() {
     layout,
     sticks,
     rearCue,
+    far,
+    shoulderSteward: shoulder,
+    stewardVoice,
+    browserVoice,
     smoke: params.has('autostart'),
   });
   game.start();

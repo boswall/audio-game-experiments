@@ -96,6 +96,30 @@ blindfold (hides the debug map). Start pauses.
     (one stick is the default). Removed head turning entirely. Removed the `focus`, `aim` and old
     `baseline` experiments; `steward` became `baseline`.
 
+12. **Districts "sound right next to me"; steward wanted over the left shoulder** (2026-12-20).
+    → Two start-screen options to A/B: **Far districts** (`?far=1`: 2.5× distance, 3.5 kHz air
+    low-pass, ~3× reverb send, +4 dB make-up; `FAR` in `src/sound/soundscape.ts`) and **Steward over
+    left shoulder** (`?shoulder=1`: espeak-ng rendered by the dev server at `/__tts`, played through an
+    HRTF panner 0.8 m away at 225°; the approach footsteps now end there). `PositionalVoice` in
+    `src/engine/voice.ts` falls back to browser TTS if the server can't render.
+    Follow-up: the player wants the steward **close, to the south-west**. Now the default (0.6 m at
+    225°; `?shoulder=0` for the browser voice). Start screen has **Accent** (8 English espeak-ng
+    voices) and **Character** (~100 espeak variants) dropdowns with a ▶ preview (`?voice=`, `?variant=`).
+    MBROLA voices aren't installed, so they're not listed. Gotcha: espeak-ng ignores a variant on a
+    language code (`en-gb+f3` = plain `en-gb`), so accents are voice *files* (`gmw/en+f3`).
+    With the steward option off, a **Browser voice** dropdown lists every speechSynthesis voice
+    (`?bvoice=`; Chrome's "Google …" voices are online). They can't be positioned.
+13. **Piper for the steward** (2026-12-20): espeak voices all sounded robotic; Chrome's Google voices
+    sound good but can't be positioned. → `scripts/piper-setup.sh` installs Piper (neural, offline)
+    into `.piper/` (gitignored, ~1.2 GB) with 10 British voices; four have several speakers
+    (VCTK: 109, southern_english_female: 28, aru: 12, semaine: 4), offered as "Character". Piper
+    voices are listed first and the first one is the default; espeak remains in the same list.
+    Setup notes: the 2023 standalone binary can't read today's voice files, and onnxruntime has no
+    wheels for Fedora's Python 3.15, so the script uses uv to get Python 3.12. ~0.4 s per line
+    (the model loads on every request); fine because lines are cached and the steward's walk-up
+    covers it. Voice licences vary (see each model card on Hugging Face); they're not in the repo.
+    Verdict: **"alan is perfect"** (en_GB-alan-medium, which is the default, being first in the list).
+
 ## Open questions / next ideas
 
 - **Focus beam width:** pointing 45° off still gives 71% of the boost. Narrow it with `sharpness`

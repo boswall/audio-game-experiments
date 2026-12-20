@@ -5,7 +5,8 @@ import { COMMON_CONTROLS, type Game } from '../game/game';
 import { DISTRICT_IDS } from '../sim/config';
 import { dayFraction, foodDays, idleWorkers, isNight, people, seasonOf } from '../sim/village';
 
-const WORLD_RADIUS = 45; // metres shown from centre to edge
+/** Minimum metres shown from centre to edge; grows to fit the furthest district (far option). */
+const MIN_WORLD_RADIUS = 45;
 const PANEL_W = 430;
 
 export class DebugView {
@@ -43,13 +44,18 @@ export class DebugView {
     const { c } = this;
     const cx = x0 + w / 2;
     const cy = y0 + h / 2;
+    let WORLD_RADIUS = MIN_WORLD_RADIUS;
+    for (const d of g.soundscape.districts.values()) {
+      WORLD_RADIUS = Math.max(WORLD_RADIUS, (Math.hypot(d.center.x, d.center.y) + d.def.spread) * 1.1);
+    }
     const scale = (Math.min(w, h) / 2 - 20) / WORLD_RADIUS;
     const sx = (x: number) => cx + x * scale;
     const sy = (y: number) => cy - y * scale;
     const now = g.audio.now;
 
     c.strokeStyle = '#1d1d1d';
-    for (const r of [10, 20, 30, 40]) {
+    const ring = WORLD_RADIUS > 60 ? 20 : 10;
+    for (let r = ring; r < WORLD_RADIUS; r += ring) {
       c.beginPath();
       c.arc(cx, cy, r * scale, 0, Math.PI * 2);
       c.stroke();

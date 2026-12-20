@@ -10,9 +10,10 @@ Headphones required (HRTF 3D audio). Xbox 360 wired pad via the Gamepad API; key
 
 ## Commands
 
-- `npm run dev` → http://localhost:5173 (Chrome recommended). `?exp=<id>&sticks=one|two&layout=<id>&rear=1&synth=1`, `?seed=<n>`, `?fresh`
+- `npm run dev` → http://localhost:5173 (Chrome recommended). `?exp=<id>&sticks=one|two&layout=<id>&rear=1&far=1&shoulder=0&voice=<piper:model|espeak>&variant=<id>&synth=1`, `?seed=<n>`, `?fresh`
 - `npm run check`: typecheck. `npm test`: vitest (sim + reports)
 - `npm run sim -- --days 20 --strategy fill|farm|idle [--seed n] [--events]`: headless economy run
+- `scripts/piper-setup.sh`: installs Piper TTS and British voices into `.piper/` (gitignored) for the steward
 - `npm run smoke -- <exp>`: headless Chrome loads the experiment and fails on console errors (needs dev server)
 
 After any change: `npm run check && npm test`. After an audio/game change: also `npm run smoke -- <exp>`.
@@ -44,7 +45,8 @@ sim/village.ts (pure) ◄── step ──┤──► SimEvents ─► soundsc
   bearings in compass degrees; `headYaw` in radians clockwise from north.
 - `src/engine/input.ts`: pad + keyboard → `InputFrame` (sticks y-up, `pressed` = edge this frame).
   Handles both "standard" mapping and the raw Linux xpad layout (Firefox).
-- `src/engine/voice.ts`: TTS behind the `Voice` interface (browser speechSynthesis now).
+- `src/engine/voice.ts`: TTS behind the `Voice` interface: browser speechSynthesis, or `PositionalVoice`
+  (Piper or espeak-ng WAV from the dev server's `/__tts` in `vite.config.ts`, through an HRTF panner 0.6 m to the south-west: the default; voice picked on the start screen).
 - `src/game/game.ts`: loop, common test aids (pause, blindfold, fast-forward, marks), action results,
   `speak()` (steward walks up behind you before speaking after a silence).
 - `src/game/reports.ts`: steward text. Pure functions.
@@ -78,7 +80,7 @@ The full write-up, current status and open questions are in `docs/devlog.md`. Ke
   *inside* that district; RS = focus fade; RT adds, LT removes (it was briefly the other way round).
 - 2026-12-20: Every sound must come from a place, never everywhere. Village-wide crickets and rain beds
   were removed, and earcons play from the district acted on (or just in front of the lord) via
-  `Soundscape.playCue`. Don't add global beds or non-positional sounds. The steward's TTS is the only exception.
+  `Soundscape.playCue`. Don't add global beds or non-positional sounds. The steward's browser TTS is the only exception (the shoulder option positions it too).
 - 2026-12-20: One stick vs two sticks is a player choice, not an experiment: the start-screen "Sticks" option.
   The player prefers one stick (default). The player never rotates their head: there are no head-turn controls.
   The `baseline`, `focus` and `aim` experiments were removed; the steward experiment is now `baseline` (the only one).

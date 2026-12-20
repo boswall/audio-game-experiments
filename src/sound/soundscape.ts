@@ -31,6 +31,23 @@ export interface RearCue {
 
 export const DEFAULT_REAR_CUE: RearCue = { muffleHz: 1800, gain: 0.6 };
 
+/**
+ * How far away the districts feel. `scale` multiplies each district's distance;
+ * `airHz` low-passes the whole district (air absorption); `reverbSend` sets the
+ * reverb level, so the direct-to-reverb ratio falls as the district moves away.
+ * Playtest 2026-12-20: at ~28 m the districts "sound right next to me".
+ */
+export interface DistanceCue {
+  scale: number;
+  airHz: number;
+  reverbSend: number;
+  /** Gain on the direct sound, to win back some of the level lost to distance. */
+  makeup: number;
+}
+
+export const NEAR: DistanceCue = { scale: 1, airHz: 20000, reverbSend: 0.5, makeup: 1 };
+export const FAR: DistanceCue = { scale: 2.5, airHz: 3500, reverbSend: 1.4, makeup: 1.6 };
+
 interface BedRuntime {
   layer: BedLayer;
   bed: Bed;
@@ -76,18 +93,20 @@ export class Soundscape {
   constructor(
     private readonly e: AudioEngine,
     readonly design: SoundDesign,
+    readonly distance: DistanceCue = NEAR,
   ) {
     const ctx = e.ctx;
     for (const def of design.districts) {
-      const center = bearingToVec(def.bearing, def.distance);
+      const center = bearingToVec(def.bearing, def.distance * distance.scale);
       const input = new GainNode(ctx);
       const rear = new BiquadFilterNode(ctx, { type: 'lowpass', frequency: 20000, Q: 0.5 });
       const rearGain = new GainNode(ctx);
       const muffle = new BiquadFilterNode(ctx, { type: 'lowpass', frequency: 20000, Q: 0.5 });
       const focusGain = new GainNode(ctx);
       input.connect(rear).connect(rearGain).connect(muffle).connect(focusGain);
-      focusGain.connect(e.world);
-      focusGain.connect(new GainNode(ctx, { gain: 0.5 })).connect(e.reverbIn);
+      const air = new BiquadFilterNode(ctx, { type: 'lowpass', frequency: distance.airHz, Q: 0.5 });
+      focusGain.connect(air).connect(new GainNode(ctx, { gain: distance.makeup })).connect(e.world);
+      air.connect(new GainNode(ctx, { gain: distance.reverbSend })).connect(e.reverbIn);
       const beds = def.beds.map((layer) => {
         const off = layer.offset ?? { x: 0, y: 0 };
         const p = e.panner({ x: center.x + off.x, y: center.y + off.y }, input, { ref: 10 });
@@ -195,7 +214,8 @@ export class Soundscape {
    */
   playCue(name: SoundName, district: DistrictId | null, params: SynthParams = {}): void {
     const d = district ? this.districts.get(district) : undefined;
-    if (d) this.playAt(name, d.center, { gain: CUE_DISTRICT_GAIN, ...params });
+    // Keep cues as loud as they were at the near distance (inverse rolloff).
+    if (d) this.playAt(name, d.center, { gain: CUE_DISTRICT_GAIN * this.distance.scale, ...params });
     else this.playRelative(name, 0, 2, params);
   }
 
