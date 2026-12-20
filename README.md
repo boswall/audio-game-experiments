@@ -23,3 +23,7 @@ Back toggles the blindfold. Start pauses.
 **Playtesting:** mark moments as you play, then tell Claude about the session. Logs land in `playtests/`.
 
 See `CLAUDE.md` for the architecture and how to add experiments.
+
+## Licence
+
+Code: MIT (see `LICENSE`). Sounds in `public/sounds/`: CC0, credited in `public/sounds/CREDITS.md`.
