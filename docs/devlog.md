@@ -122,6 +122,11 @@ blindfold (hides the debug map). Start pauses.
 
 ## Open questions / next ideas
 
+- **Far districts:** not judged yet. Does 2.5× distance with air absorption and reverb sound distant, or
+  just dull? Can all four still be told apart and read? Tune `FAR` in `src/sound/soundscape.ts`.
+- **Steward position:** is 225° at 0.6 m heard as behind-left, or does it flip to the front? 240° is the
+  fallback (`headBearing` in `src/engine/voice.ts`).
+
 - **Focus beam width:** pointing 45° off still gives 71% of the boost. Narrow it with `sharpness`
   in `src/experiments/workers.ts` if it feels too broad.
 - **Tink (two-stick scheme):** is it audible and easy to place at district distance? (`tinkGain` in

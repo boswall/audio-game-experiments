@@ -84,6 +84,10 @@ The full write-up, current status and open questions are in `docs/devlog.md`. Ke
 - 2026-12-20: One stick vs two sticks is a player choice, not an experiment: the start-screen "Sticks" option.
   The player prefers one stick (default). The player never rotates their head: there are no head-turn controls.
   The `baseline`, `focus` and `aim` experiments were removed; the steward experiment is now `baseline` (the only one).
+- 2026-12-20 (evening): Districts at ~28 m "sound right next to me": the "Far districts" option (`FAR` in
+  `soundscape.ts`) is ready to A/B, verdict pending. The steward now speaks from 0.6 m to the south-west, as the
+  player asked, voiced by Piper `en_GB-alan-medium` ("alan is perfect"). Keep the steward positioned. espeak and
+  browser voices remain only as fallbacks.
 
 ## Adding an experiment (the main way to try an idea)
 
