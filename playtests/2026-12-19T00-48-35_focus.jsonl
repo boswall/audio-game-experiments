@@ -1,0 +1,101 @@
+{"t":"2026-12-19T00:48:35.418Z","type":"session","experiment":"focus","question":"Does managing workers on the district I am focused on (right stick fades focus, triggers act) feel natural?","layout":"diagonal","rearCue":{"muffleHz":1800,"gain":0.6},"cfg":{"seed":1,"secondsPerDay":90,"daysPerSeason":4,"dawn":0.2,"dusk":0.85,"startPopulation":12,"startFood":20,"startWood":10,"startCoin":5,"foodPerPersonPerDay":0.3,"woodPerPersonPerDay":[0.05,0.02,0.08,0.25],"healthChangePerDay":0.6,"moraleChangePerDay":0.3,"rainChancePerDay":0.3,"districts":{"farm":{"need":4,"startWorkers":2,"output":1.2,"seasonal":[1,1.3,1.1,0.2]},"forest":{"need":3,"startWorkers":1,"output":1,"seasonal":[1,1,1,0.7]},"market":{"need":2,"startWorkers":1,"output":0.8,"seasonal":[1,1.1,1.2,0.6]},"mill":{"need":2,"startWorkers":0,"output":0.5,"seasonal":[1,1,1.3,0.5]}}},"state":{"version":1,"rng":1,"day":0.27111111111111125,"population":12,"food":19.94426670310411,"wood":9.992962973084463,"coin":5.0067555677013775,"morale":0.6013681140791625,"raining":false,"alerts":{"foodLow":false,"starving":false,"freezing":false},"districts":{"farm":{"workers":2,"health":0.400002046706191,"band":"ok"},"forest":{"workers":1,"health":0.2666680311374606,"band":"failing"},"market":{"workers":1,"health":0.400002046706191,"band":"ok"},"mill":{"workers":0,"health":0,"band":"failing"}}}}
+{"t":"2026-12-19T00:48:39.971Z","type":"focus","district":"farm"}
+{"t":"2026-12-19T00:48:44.933Z","type":"focus","district":null}
+{"t":"2026-12-19T00:48:45.749Z","type":"focus","district":"forest"}
+{"t":"2026-12-19T00:48:49.219Z","type":"focus","district":null}
+{"t":"2026-12-19T00:48:49.886Z","type":"focus","district":"farm"}
+{"t":"2026-12-19T00:48:50.436Z","type":"snapshot","state":{"version":1,"rng":1,"day":0.4266666666666678,"population":12,"food":19.536296327627383,"wood":9.94111685553781,"coin":5.0565402266455335,"morale":0.6111866132226703,"raining":false,"alerts":{"foodLow":false,"starving":false,"freezing":false},"districts":{"farm":{"workers":3,"health":0.4008138698203731,"band":"ok"},"forest":{"workers":1,"health":0.26676234808379257,"band":"failing"},"market":{"workers":1,"health":0.4001435221256887,"band":"ok"},"mill":{"workers":0,"health":0,"band":"failing"}}},"headYaw":0,"focus":{"amount":0.9999997760255056,"closeness":{"farm":0.9919508364138674,"forest":0.12644884471373988,"market":2.0430101648832908e-7,"mill":1.7706363679375143e-8}}}
+{"t":"2026-12-19T00:48:50.853Z","type":"action","action":{"type":"assign","district":"farm"},"result":{"ok":true},"day":0.421}
+{"t":"2026-12-19T00:48:51.737Z","type":"focus","district":null}
+{"t":"2026-12-19T00:48:57.405Z","type":"focus","district":"mill"}
+{"t":"2026-12-19T00:48:59.239Z","type":"focus","district":null}
+{"t":"2026-12-19T00:49:01.741Z","type":"focus","district":"mill"}
+{"t":"2026-12-19T00:49:05.441Z","type":"snapshot","state":{"version":1,"rng":1,"day":0.6044444444444415,"population":12,"food":19.15960725810452,"wood":9.881896461695584,"coin":5.113475754035022,"morale":0.6218993401738302,"raining":false,"alerts":{"foodLow":false,"starving":false,"freezing":false},"districts":{"farm":{"workers":3,"health":0.4216046213796502,"band":"ok"},"forest":{"workers":1,"health":0.2670334522975438,"band":"failing"},"market":{"workers":1,"health":0.400550178446316,"band":"ok"},"mill":{"workers":0,"health":0,"band":"failing"}}},"headYaw":0,"focus":{"amount":0.9537813102645677,"closeness":{"farm":2.312698143322367e-31,"forest":0.966798545255738,"market":3.0143649866028244e-29,"mill":0.22508782466139407}}}
+{"t":"2026-12-19T00:49:06.474Z","type":"focus","district":null}
+{"t":"2026-12-19T00:49:07.141Z","type":"focus","district":"forest"}
+{"t":"2026-12-19T00:49:11.624Z","type":"focus","district":null}
+{"t":"2026-12-19T00:49:12.307Z","type":"focus","district":"market"}
+{"t":"2026-12-19T00:49:12.974Z","type":"focus","district":null}
+{"t":"2026-12-19T00:49:13.140Z","type":"focus","district":"forest"}
+{"t":"2026-12-19T00:49:15.157Z","type":"focus","district":null}
+{"t":"2026-12-19T00:49:15.706Z","type":"focus","district":"forest"}
+{"t":"2026-12-19T00:49:16.607Z","type":"focus","district":null}
+{"t":"2026-12-19T00:49:17.257Z","type":"focus","district":"forest"}
+{"t":"2026-12-19T00:49:17.640Z","type":"focus","district":null}
+{"t":"2026-12-19T00:49:19.923Z","type":"focus","district":"forest"}
+{"t":"2026-12-19T00:49:20.456Z","type":"snapshot","state":{"version":1,"rng":1,"day":0.7599999999999902,"population":12,"food":18.840498010779996,"wood":9.830128516244912,"coin":5.163354219494352,"morale":0.630871113996633,"raining":false,"alerts":{"foodLow":false,"starving":false,"freezing":false},"districts":{"farm":{"workers":3,"health":0.4383907856798691,"band":"ok"},"forest":{"workers":1,"health":0.26739376302093815,"band":"failing"},"market":{"workers":1,"health":0.40109064453140675,"band":"ok"},"mill":{"workers":0,"health":0,"band":"failing"}}},"headYaw":0,"focus":{"amount":0.7814920735102964,"closeness":{"farm":0.05429961200242522,"forest":0.9985215601728391,"market":1.1311262633377198e-23,"mill":9.82043713049985e-10}}}
+{"t":"2026-12-19T00:49:22.841Z","type":"focus","district":"mill"}
+{"t":"2026-12-19T00:49:23.473Z","type":"action","action":{"type":"assign","district":"mill"},"result":{"ok":true},"day":0.783}
+{"t":"2026-12-19T00:49:26.457Z","type":"action","action":{"type":"assign","district":"mill"},"result":{"ok":true},"day":0.817}
+{"t":"2026-12-19T00:49:27.823Z","type":"focus","district":"forest"}
+{"t":"2026-12-19T00:49:28.940Z","type":"action","action":{"type":"assign","district":"forest"},"result":{"ok":true},"day":0.844}
+{"t":"2026-12-19T00:49:29.523Z","type":"sim","ev":{"type":"dusk"},"day":0.851}
+{"t":"2026-12-19T00:49:32.689Z","type":"focus","district":null}
+{"t":"2026-12-19T00:49:35.472Z","type":"snapshot","state":{"version":1,"rng":1,"day":0.9377777777777603,"population":12,"food":18.492544117583503,"wood":9.79781436999706,"coin":5.220453195329004,"morale":0.640783207479011,"raining":false,"alerts":{"foodLow":false,"starving":false,"freezing":false},"districts":{"farm":{"workers":3,"health":0.4561091693140429,"band":"ok"},"forest":{"workers":2,"health":0.28280004192336455,"band":"failing"},"market":{"workers":1,"health":0.4018885585094955,"band":"ok"},"mill":{"workers":2,"health":0.06492163845971302,"band":"failing"}}},"headYaw":0,"focus":{"amount":7.924619158342081e-22,"closeness":{"farm":2.4623812383056333e-46,"forest":0.8913635288242504,"market":6.046696715866396e-43,"mill":0.4462950264192597}}}
+{"t":"2026-12-19T00:49:50.488Z","type":"snapshot","state":{"version":1,"rng":1,"day":1.093333333333309,"population":12,"food":18.211398543070388,"wood":9.797596733606456,"coin":5.270517180373886,"morale":0.6493560907570883,"raining":false,"alerts":{"foodLow":false,"starving":false,"freezing":false},"districts":{"farm":{"workers":3,"health":0.47044338390448237,"band":"ok"},"forest":{"workers":2,"health":0.3064726535729477,"band":"failing"},"market":{"workers":1,"health":0.4027255467036348,"band":"ok"},"mill":{"workers":2,"health":0.13245610698240526,"band":"failing"}}},"headYaw":0,"focus":{"amount":1.2587005037399071e-82,"closeness":{"farm":2.4623812383056333e-46,"forest":0.8913635288242504,"market":6.046696715866396e-43,"mill":0.4462950264192597}}}
+{"t":"2026-12-19T00:49:53.438Z","type":"focus","district":"farm"}
+{"t":"2026-12-19T00:49:54.672Z","type":"focus","district":null}
+{"t":"2026-12-19T00:49:55.039Z","type":"focus","district":"market"}
+{"t":"2026-12-19T00:49:56.305Z","type":"focus","district":null}
+{"t":"2026-12-19T00:49:56.622Z","type":"focus","district":"forest"}
+{"t":"2026-12-19T00:49:58.072Z","type":"focus","district":"mill"}
+{"t":"2026-12-19T00:49:58.756Z","type":"focus","district":"market"}
+{"t":"2026-12-19T00:49:59.171Z","type":"focus","district":"farm"}
+{"t":"2026-12-19T00:49:59.639Z","type":"focus","district":"forest"}
+{"t":"2026-12-19T00:50:01.022Z","type":"sim","ev":{"type":"dawn"},"day":1.201}
+{"t":"2026-12-19T00:50:01.355Z","type":"focus","district":"farm"}
+{"t":"2026-12-19T00:50:03.105Z","type":"focus","district":"forest"}
+{"t":"2026-12-19T00:50:04.872Z","type":"focus","district":"mill"}
+{"t":"2026-12-19T00:50:05.505Z","type":"snapshot","state":{"version":1,"rng":1831565814,"day":1.271111111111079,"population":12,"food":17.915112280657446,"wood":9.807275201468206,"coin":5.327870531281036,"morale":0.659018696475228,"raining":false,"alerts":{"foodLow":false,"starving":false,"freezing":false},"districts":{"farm":{"workers":3,"health":0.4856146825885896,"band":"ok"},"forest":{"workers":2,"health":0.3312629687159328,"band":"failing"},"market":{"workers":1,"health":0.40382256692041696,"band":"ok"},"mill":{"workers":2,"health":0.2027617762982195,"band":"failing"}}},"headYaw":0,"focus":{"amount":0.9999999999999997,"closeness":{"farm":1.3207470673654296e-14,"forest":0.09016567737345232,"market":2.2704516084426577e-36,"mill":0.9956886728976253}}}
+{"t":"2026-12-19T00:50:09.538Z","type":"focus","district":null}
+{"t":"2026-12-19T00:50:10.188Z","type":"focus","district":"mill"}
+{"t":"2026-12-19T00:50:10.621Z","type":"action","action":{"type":"recall","district":"mill"},"result":{"ok":true},"day":1.307}
+{"t":"2026-12-19T00:50:13.072Z","type":"focus","district":null}
+{"t":"2026-12-19T00:50:15.288Z","type":"focus","district":"mill"}
+{"t":"2026-12-19T00:50:15.604Z","type":"action","action":{"type":"assign","district":"mill"},"result":{"ok":true},"day":1.362}
+{"t":"2026-12-19T00:50:17.538Z","type":"focus","district":null}
+{"t":"2026-12-19T00:50:19.021Z","type":"focus","district":"mill"}
+{"t":"2026-12-19T00:50:19.954Z","type":"focus","district":"forest"}
+{"t":"2026-12-19T00:50:20.521Z","type":"snapshot","state":{"version":1,"rng":1831565814,"day":1.426666666666628,"population":12,"food":17.66845121397352,"wood":9.823720559174674,"coin":5.378189916420488,"morale":0.6671714551315202,"raining":false,"alerts":{"foodLow":false,"starving":false,"freezing":false},"districts":{"farm":{"workers":3,"health":0.4979220666751479,"band":"ok"},"forest":{"workers":2,"health":0.35115188635267736,"band":"failing"},"market":{"workers":1,"health":0.4048893255201117,"band":"ok"},"mill":{"workers":2,"health":0.2457016795002427,"band":"failing"}}},"headYaw":0,"focus":{"amount":0.6644055034645229,"closeness":{"farm":0.12652331128179903,"forest":0.9909314302432204,"market":2.5112984577277815e-33,"mill":0.0035506774489417856}}}
+{"t":"2026-12-19T00:50:20.588Z","type":"focus","district":null}
+{"t":"2026-12-19T00:50:21.171Z","type":"focus","district":"forest"}
+{"t":"2026-12-19T00:50:21.654Z","type":"focus","district":null}
+{"t":"2026-12-19T00:50:22.038Z","type":"focus","district":"farm"}
+{"t":"2026-12-19T00:50:22.071Z","type":"focus","district":"market"}
+{"t":"2026-12-19T00:50:22.755Z","type":"focus","district":"farm"}
+{"t":"2026-12-19T00:50:24.438Z","type":"focus","district":null}
+{"t":"2026-12-19T00:50:32.472Z","type":"focus","district":"farm"}
+{"t":"2026-12-19T00:50:34.038Z","type":"focus","district":"market"}
+{"t":"2026-12-19T00:50:35.371Z","type":"focus","district":"farm"}
+{"t":"2026-12-19T00:50:35.538Z","type":"snapshot","state":{"version":1,"rng":1831565814,"day":1.604444444444398,"population":12,"food":17.413876832012047,"wood":9.85103158951188,"coin":5.435867461234384,"morale":0.6761009871424938,"raining":false,"alerts":{"foodLow":false,"starving":false,"freezing":false},"districts":{"farm":{"workers":3,"health":0.5109749921346746,"band":"ok"},"forest":{"workers":2,"health":0.37200938837276665,"band":"failing"},"market":{"workers":1,"health":0.40620912652869645,"band":"ok"},"mill":{"workers":2,"health":0.30542967314222047,"band":"failing"}}},"headYaw":0,"focus":{"amount":0.9999999999855795,"closeness":{"farm":0.4624137187137689,"forest":0.8126662661199049,"market":0.016070418279851742,"mill":0.0002849814530804422}}}
+{"t":"2026-12-19T00:50:36.054Z","type":"focus","district":"market"}
+{"t":"2026-12-19T00:50:37.022Z","type":"focus","district":"farm"}
+{"t":"2026-12-19T00:50:37.338Z","type":"focus","district":"forest"}
+{"t":"2026-12-19T00:50:38.605Z","type":"focus","district":null}
+{"t":"2026-12-19T00:50:41.938Z","type":"focus","district":"forest"}
+{"t":"2026-12-19T00:50:42.621Z","type":"action","action":{"type":"assign","district":"forest"},"result":{"ok":true},"day":1.662}
+{"t":"2026-12-19T00:50:43.121Z","type":"sim","ev":{"type":"districtRecovered","district":"forest"},"day":1.669}
+{"t":"2026-12-19T00:50:43.387Z","type":"focus","district":null}
+{"t":"2026-12-19T00:50:46.638Z","type":"focus","district":"mill"}
+{"t":"2026-12-19T00:50:49.822Z","type":"action","action":{"type":"assign","district":"mill"},"result":{"ok":true},"day":1.742}
+{"t":"2026-12-19T00:50:50.555Z","type":"snapshot","state":{"version":1,"rng":1831565814,"day":1.7599999999999467,"population":12,"food":17.211768526761006,"wood":9.923888625261329,"coin":5.486494210420433,"morale":0.6836168295736655,"raining":false,"alerts":{"foodLow":false,"starving":false,"freezing":false},"districts":{"farm":{"workers":3,"health":0.5215817027082863,"band":"ok"},"forest":{"workers":3,"health":0.40473527813359556,"band":"ok"},"market":{"workers":1,"health":0.4074364221975966,"band":"ok"},"mill":{"workers":3,"health":0.3530764818333389,"band":"failing"}}},"headYaw":0,"focus":{"amount":0.015005316076867826,"closeness":{"farm":9.319198018183276e-23,"forest":0.8131393358766306,"market":1.0546136998682678e-10,"mill":0.44439850046927654}}}
+{"t":"2026-12-19T00:50:51.088Z","type":"focus","district":null}
+{"t":"2026-12-19T00:50:53.505Z","type":"focus","district":"mill"}
+{"t":"2026-12-19T00:50:54.005Z","type":"action","action":{"type":"assign","district":"mill"},"result":{"ok":true},"day":1.789}
+{"t":"2026-12-19T00:50:55.238Z","type":"action","action":{"type":"assign","district":"mill"},"result":{"ok":true},"day":1.803}
+{"t":"2026-12-19T00:50:56.105Z","type":"focus","district":"forest"}
+{"t":"2026-12-19T00:50:56.438Z","type":"action","action":{"type":"assign","district":"forest"},"result":{"ok":false,"reason":"There are no idle hands to send."},"day":1.817}
+{"t":"2026-12-19T00:50:57.438Z","type":"focus","district":"mill"}
+{"t":"2026-12-19T00:50:57.488Z","type":"focus","district":null}
+{"t":"2026-12-19T00:50:57.538Z","type":"focus","district":"market"}
+{"t":"2026-12-19T00:50:57.938Z","type":"action","action":{"type":"assign","district":"market"},"result":{"ok":false,"reason":"There are no idle hands to send."},"day":1.833}
+{"t":"2026-12-19T00:50:58.838Z","type":"action","action":{"type":"assign","district":"market"},"result":{"ok":false,"reason":"There are no idle hands to send."},"day":1.843}
+{"t":"2026-12-19T00:50:59.138Z","type":"action","action":{"type":"assign","district":"market"},"result":{"ok":false,"reason":"There are no idle hands to send."},"day":1.847}
+{"t":"2026-12-19T00:50:59.438Z","type":"action","action":{"type":"assign","district":"market"},"result":{"ok":false,"reason":"There are no idle hands to send."},"day":1.85}
+{"t":"2026-12-19T00:50:59.521Z","type":"sim","ev":{"type":"dusk"},"day":1.851}
+{"t":"2026-12-19T00:50:59.721Z","type":"action","action":{"type":"assign","district":"market"},"result":{"ok":false,"reason":"There are no idle hands to send."},"day":1.852}
+{"t":"2026-12-19T00:50:59.821Z","type":"sim","ev":{"type":"districtRecovered","district":"mill"},"day":1.854}
+{"t":"2026-12-19T00:51:00.005Z","type":"action","action":{"type":"assign","district":"market"},"result":{"ok":false,"reason":"There are no idle hands to send."},"day":1.856}
+{"t":"2026-12-19T00:51:00.287Z","type":"action","action":{"type":"assign","district":"market"},"result":{"ok":false,"reason":"There are no idle hands to send."},"day":1.859}
+{"t":"2026-12-19T00:51:00.571Z","type":"action","action":{"type":"assign","district":"market"},"result":{"ok":false,"reason":"There are no idle hands to send."},"day":1.862}
+{"t":"2026-12-19T00:51:01.254Z","type":"focus","district":null}

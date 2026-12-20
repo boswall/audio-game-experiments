@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manor — audio prototype</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; color: #ddd; font: 16px system-ui, sans-serif; overflow: hidden; }
+      canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; }
+      #start { position: fixed; inset: 0; display: grid; place-items: center; background: #0b0b0b; z-index: 1; }
+      #start > div { max-width: 640px; padding: 24px; }
+      h1 { font-weight: 600; margin: 0 0 4px; }
+      .hp { color: #fd9; margin: 0 0 20px; }
+      ul { list-style: none; padding: 0; }
+      li { margin: 10px 0; }
+      a { color: #8bd; }
+      a.current { color: #fff; font-weight: 600; }
+      a.current::before { content: '▶ '; }
+      .q { color: #888; font-size: 14px; margin-left: 4px; }
+      button { font: inherit; font-size: 18px; padding: 10px 24px; margin-top: 12px; cursor: pointer; }
+      #resume { color: #999; font-size: 14px; }
+      .opts { font-size: 14px; color: #bbb; }
+      .opts label { display: block; margin: 4px 0; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="start">
+      <div>
+        <h1>Manor</h1>
+        <p class="hp">🎧 Headphones required — the 3D audio doesn't work on speakers.</p>
+        <p>Choose an experiment:</p>
+        <ul id="experiments"></ul>
+        <p>Sticks:</p>
+        <div id="sticks" class="opts"></div>
+        <p>Layout:</p>
+        <div id="layouts" class="opts"></div>
+        <p class="opts"><label><input type="checkbox" id="rear" /> Rear cue: muffle whatever is behind your head</label></p>
+        <p class="opts"><label><input type="checkbox" id="synth" /> Synth sounds (the old placeholders instead of recordings)</label></p>
+        <p id="resume"></p>
+        <button id="go">Start (Enter, or any controller button)</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
