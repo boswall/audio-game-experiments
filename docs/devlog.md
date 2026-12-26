@@ -1,6 +1,6 @@
 # Manor: dev log & status
 
-_Last updated 2026-12-20._
+_Last updated 2026-12-26._
 
 ## The idea
 
@@ -120,12 +120,12 @@ blindfold (hides the debug map). Start pauses.
     covers it. Voice licences vary (see each model card on Hugging Face); they're not in the repo.
     Verdict: **"alan is perfect"** (en_GB-alan-medium, which is the default, being first in the list).
 
-## Open questions / next ideas
+14. **Verdicts on the above** (2026-12-26). **Far districts are preferred** → now the default (`?far=0` or
+    the start-screen checkbox for near). **Steward position is good** → stays the default, kept as an option.
+    **Recordings are fine for now.** **The steward is liked as the main data giver**, which answers the
+    `baseline` question: spoken reports carry the information and the soundscape supports them.
 
-- **Far districts:** not judged yet. Does 2.5× distance with air absorption and reverb sound distant, or
-  just dull? Can all four still be told apart and read? Tune `FAR` in `src/sound/soundscape.ts`.
-- **Steward position:** is 225° at 0.6 m heard as behind-left, or does it flip to the front? 240° is the
-  fallback (`headBearing` in `src/engine/voice.ts`).
+## Open questions / next ideas
 
 - **Focus beam width:** pointing 45° off still gives 71% of the boost. Narrow it with `sharpness`
   in `src/experiments/workers.ts` if it feels too broad.
@@ -138,8 +138,3 @@ blindfold (hides the debug map). Start pauses.
   could come back as quieter beds inside a district.
 - **Balance:** filling every job makes everything thrive by about day 5. Winter barely bites.
   Tune in `src/sim/config.ts` and check with `npm run sim`.
-- **Recordings were chosen without listening,** so expect duds: mark any that sound wrong or out of
-  place. Likely candidates: the hawker (a single "hey!") and the market murmur (a modern Roman
-  market with vendors calling).
-- **Steward voice:** espeak through speech-dispatcher sounds robotic. Piper (offline neural TTS)
-  is the upgrade path, behind the `Voice` interface in `src/engine/voice.ts`.

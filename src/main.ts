@@ -1,5 +1,5 @@
 // Entry: start screen → pick experiment + options → (user gesture unlocks audio) → Game.
-// URL params: ?exp=<id>  &sticks=one|two  &layout=diagonal|arc  &rear=1  &far=1  &shoulder=0  &voice=piper:<model>|<espeak file>  &variant=<speaker|espeak variant>  &bvoice=<name>  &synth=1  &seed=<n>  &fresh  &autostart
+// URL params: ?exp=<id>  &sticks=one|two  &layout=diagonal|arc  &rear=1  &far=0  &shoulder=0  &voice=piper:<model>|<espeak file>  &variant=<speaker|espeak variant>  &bvoice=<name>  &synth=1  &seed=<n>  &fresh  &autostart
 
 import { AudioEngine } from './engine/audio';
 import { ttsUrl, type StewardVoice } from './engine/voice';
@@ -17,7 +17,7 @@ let layout = findLayout(params.get('layout'));
 let sticks = findStickScheme(params.get('sticks'));
 let rearCue = params.get('rear') === '1';
 let synthOnly = params.get('synth') === '1';
-let far = params.get('far') === '1';
+let far = params.get('far') !== '0';
 let shoulder = params.get('shoulder') !== '0';
 let browserVoice = params.get('bvoice') ?? '';
 const stewardVoice: StewardVoice = { voice: params.get('voice') ?? '', variant: params.get('variant') ?? '' };
@@ -34,7 +34,7 @@ function urlFor(expId: string, extra = ''): string {
   const p = new URLSearchParams({ exp: expId, sticks: sticks.id, layout: layout.id });
   if (rearCue) p.set('rear', '1');
   if (synthOnly) p.set('synth', '1');
-  if (far) p.set('far', '1');
+  if (!far) p.set('far', '0');
   if (!shoulder) p.set('shoulder', '0');
   if (stewardVoice.voice) p.set('voice', stewardVoice.voice);
   if (browserVoice) p.set('bvoice', browserVoice);

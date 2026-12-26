@@ -10,7 +10,7 @@ Headphones required (HRTF 3D audio). Xbox 360 wired pad via the Gamepad API; key
 
 ## Commands
 
-- `npm run dev` → http://localhost:5173 (Chrome recommended). `?exp=<id>&sticks=one|two&layout=<id>&rear=1&far=1&shoulder=0&voice=<piper:model|espeak>&variant=<id>&synth=1`, `?seed=<n>`, `?fresh`
+- `npm run dev` → http://localhost:5173 (Chrome recommended). `?exp=<id>&sticks=one|two&layout=<id>&rear=1&far=0&shoulder=0&voice=<piper:model|espeak>&variant=<id>&synth=1`, `?seed=<n>`, `?fresh`
 - `npm run check`: typecheck. `npm test`: vitest (sim + reports)
 - `npm run sim -- --days 20 --strategy fill|farm|idle [--seed n] [--events]`: headless economy run
 - `scripts/piper-setup.sh`: installs Piper TTS and British voices into `.piper/` (gitignored) for the steward
@@ -85,9 +85,12 @@ The full write-up, current status and open questions are in `docs/devlog.md`. Ke
   The player prefers one stick (default). The player never rotates their head: there are no head-turn controls.
   The `baseline`, `focus` and `aim` experiments were removed; the steward experiment is now `baseline` (the only one).
 - 2026-12-20 (evening): Districts at ~28 m "sound right next to me": the "Far districts" option (`FAR` in
-  `soundscape.ts`) is ready to A/B, verdict pending. The steward now speaks from 0.6 m to the south-west, as the
+  `soundscape.ts`) was added to A/B. The steward now speaks from 0.6 m to the south-west, as the
   player asked, voiced by Piper `en_GB-alan-medium` ("alan is perfect"). Keep the steward positioned. espeak and
   browser voices remain only as fallbacks.
+- 2026-12-26: Far districts are preferred and are now the default (`?far=0` for near). The steward's position is
+  good; keep it as an option. Recordings are fine for now. The steward is liked as the *main* source of
+  information, so the soundscape supports the reports rather than having to carry every detail alone.
 
 ## Adding an experiment (the main way to try an idea)
 
